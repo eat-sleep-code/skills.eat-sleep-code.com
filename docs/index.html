@@ -3,186 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="eat-sleep-code React — Personal house style and conventions packaged as a Claude Skill">
+    <meta name="description" content="Download eat-sleep-code-react, an AI agent skill for Claude and OpenCode that applies consistent React, Vite, Tailwind, and Cloudflare conventions.">
     <meta name="theme-color" content="#0a0e27">
-    <title>eat-sleep-code AI Skills</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #0d1117;
-            color: #e6edf3;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 700px;
-            width: 100%;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+    <title>React Skill for Claude and OpenCode | &lt;eat-sleep-code /&gt; AI Skills</title>
+    <link rel="canonical" href="https://skills.eat-sleep-code.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="eat-sleep-code AI Skills">
+    <meta property="og:title" content="React Skill for Claude and OpenCode | &lt;eat-sleep-code /&gt; AI Skills">
+    <meta property="og:description" content="Download eat-sleep-code-react, an AI agent skill for Claude and OpenCode that applies consistent React, Vite, Tailwind, and Cloudflare conventions.">
+    <meta property="og:url" content="https://skills.eat-sleep-code.com/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://skills.eat-sleep-code.com/#website",
+                "url": "https://skills.eat-sleep-code.com/",
+                "name": "eat-sleep-code AI Skills",
+                "description": "Download eat-sleep-code-react, an AI agent skill for Claude and OpenCode that applies consistent React, Vite, Tailwind, and Cloudflare conventions.",
+                "inLanguage": "en-US"
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": "https://skills.eat-sleep-code.com/#eat-sleep-code-react",
+                "name": "eat-sleep-code-react",
+                "description": "House style and conventions for React projects, packaged as an agent skill for Claude and OpenCode.",
+                "url": "https://skills.eat-sleep-code.com/",
+                "codeRepository": "https://github.com/eat-sleep-code/skills.eat-sleep-code.com",
+                "runtimePlatform": [
+                    "Claude",
+                    "Claude Code",
+                    "OpenCode"
+                ],
+                "keywords": "React, Vite, Tailwind CSS, Cloudflare, Claude Skill, OpenCode skill, SKILL.md",
+                "isPartOf": {
+                    "@id": "https://skills.eat-sleep-code.com/#website"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://skills.eat-sleep-code.com/#faq",
+                "isPartOf": {
+                    "@id": "https://skills.eat-sleep-code.com/#website"
+                },
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is the eat-sleep-code-react skill?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "This isn't a library or framework — it's a standing set of conventions (i18n structure, light/dark mode, accessibility, PWA setup, backend security patterns, a deployment checklist, and more) that your AI coding agent reads and applies automatically when helping build or edit a React project, so every project comes out consistent with the last one instead of re-deciding the same defaults each time."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does it work with OpenCode?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. The skills on this site are compatible with both Claude and OpenCode. They use the same SKILL.md format, so no conversion is needed."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I install it?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Claude app: Upload the downloaded .skill file in your Skills settings. Claude Code: The .skill file is a ZIP archive. Extract it so that the skill is at ~/.claude/skills/eat-sleep-code-react/SKILL.md. OpenCode: Extract it so that the skill is at ~/.config/opencode/skills/eat-sleep-code-react/SKILL.md. OpenCode also reads ~/.claude/skills, so an existing Claude Code installation is picked up automatically."
+                        }
+                    }
+                ]
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            margin-bottom: 2.5rem;
-            text-align: center;
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #FFFFFF;
-            letter-spacing: -1px;
-        }
-
-        .subtitle {
-            font-size: 0.95rem;
-            color: #8b949e;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .content-box {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 6px;
-            padding: 3rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: #00bcd4;
-            font-weight: 600;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            color: #c9d1d9;
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        p:last-of-type {
-            margin-bottom: 2rem;
-        }
-
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 28px;
-            background: #00bcd4;
-            color: #0d1117;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.2);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .cta-button:hover {
-            background: #00d4e4;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(0, 188, 212, 0.3);
-        }
-
-        .cta-button:active {
-            transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(0, 188, 212, 0.2);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 3rem;
-            color: #6e7681;
-            font-size: 0.9rem;
-        }
-
-        .footer a {
-            color: #00bcd4;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer a:hover {
-            color: #00d4e4;
-        }
-
-        @media (max-width: 600px) {
-            .content-box {
-                padding: 2rem;
-            }
-
-            .logo {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.4rem;
-            }
-
-            .feature-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+        ]
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-		<div class="header">
-            <div class="logo">&lt;eat-sleep-code /&gt; AI Skills</div>
-        </div>
-        <div class="content-box">
+        <header class="header">
+            <h1 class="logo">&lt;eat-sleep-code /&gt; AI Skills</h1>
+        </header>
+        <main class="content-box">
             <h2>eat-sleep-code-react</h2>
 
             <p>
-                Personal house style and conventions for React projects (Vite + Cloudflare Pages/Workers, Tailwind, react-router) — packaged as a Claude Skill.
-            </p>
-
-            <p>
-                This isn't a library or framework — it's a standing set of conventions (i18n structure, light/dark mode, accessibility, PWA setup, backend security patterns, a deployment checklist, and more) that Claude reads and applies automatically when helping build or edit a React project, so every project comes out consistent with the last one instead of re-deciding the same defaults each time.
+                Personal house style and conventions for React projects (Vite + Cloudflare Pages/Workers, Tailwind, react-router) — packaged as a skill for Claude and OpenCode.
             </p>
 
             <a href="https://github.com/eat-sleep-code/skills.eat-sleep-code.com/raw/refs/heads/main/claude/eat-sleep-code-react.skill" class="cta-button" download>
                 Download Skill
             </a>
-        </div>
 
-        <div class="footer">
+            <section>
+                <h3>What is the eat-sleep-code-react skill?</h3>
+                <p>
+                    This isn't a library or framework — it's a standing set of conventions (i18n structure, light/dark mode, accessibility, PWA setup, backend security patterns, a deployment checklist, and more) that your AI coding agent reads and applies automatically when helping build or edit a React project, so every project comes out consistent with the last one instead of re-deciding the same defaults each time.
+                </p>
+            </section>
+
+            <section>
+                <h3>Does it work with OpenCode?</h3>
+                <p>
+                    Yes. The skills on this site are compatible with both Claude and OpenCode. They use the same <code>SKILL.md</code> format, so no conversion is needed.
+                </p>
+            </section>
+
+            <section>
+                <h3>How do I install it?</h3>
+                <ul>
+                    <li><strong>Claude app:</strong> Upload the downloaded <code>.skill</code> file in your Skills settings.</li>
+                    <li><strong>Claude Code:</strong> The <code>.skill</code> file is a ZIP archive. Extract it so that the skill is at <code>~/.claude/skills/eat-sleep-code-react/SKILL.md</code>.</li>
+                    <li><strong>OpenCode:</strong> Extract it so that the skill is at <code>~/.config/opencode/skills/eat-sleep-code-react/SKILL.md</code>. OpenCode also reads <code>~/.claude/skills</code>, so an existing Claude Code installation is picked up automatically.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="footer">
             &copy; <script>document.write(new Date().getFullYear());</script> &lt;eat-sleep-code.com&gt;.  All rights reserved. 
 			&nbsp;|&nbsp;
 			<a href="https://eat-sleep-code.com/privacy" target="_blank">Privacy Policy</a>
 			&nbsp;|&nbsp;
 			<a href="https://eat-sleep-code.com/terms-of-use" target="_blank">Terms of Use</a>
-        </div>
+        </footer>
     </div>
 </body>
 </html>
